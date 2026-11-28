@@ -1,1 +1,96 @@
-<html>hello</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Logo Web · Turtle Graphics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🐢 <strong data-i18n="brand">PC Logo Web</strong></div>
+  <div class="toolbar">
+    <button id="btnRun" class="primary" data-i18n="run" title="Run editor program (Ctrl+Enter)">▶ Run</button>
+    <button id="btnStop" data-i18n="stop">⏹ Stop</button>
+    <label class="speed"><span data-i18n="speedLabel">Speed</span>
+      <select id="speed">
+        <option value="0" data-i18n="speed0">Instant</option>
+        <option value="2" selected data-i18n="speed2">Fast</option>
+        <option value="12" data-i18n="speed12">Medium</option>
+        <option value="60" data-i18n="speed60">Slow</option>
+      </select>
+    </label>
+    <select id="examples"><option value="" data-i18n="examplesPh">📚 Examples…</option></select>
+    <button id="btnCS" data-i18n="cs">Clear</button>
+    <button id="btnDRAW" data-i18n="draw">Reset</button>
+    <button id="btnExport" data-i18n="export">Export PNG</button>
+    <button id="btnHelp" data-i18n="help">❓ Help</button>
+    <button id="btnLang" title="Switch language / 切换语言">中文</button>
+  </div>
+</header>
+
+<main id="layout" class="mode-ss">
+  <section id="canvasWrap">
+    <div id="canvasStack">
+      <canvas id="bgCanvas"></canvas>
+      <canvas id="drawCanvas"></canvas>
+      <canvas id="turtleCanvas"></canvas>
+    </div>
+    <div id="statusBar"></div>
+    <div id="fsCmdline"><span class="prompt">?</span><input id="cmdInputFs" autocomplete="off" spellcheck="false" data-i18n-placeholder="fsCmdPh" placeholder="Full graphics: type a command + Enter (SS to go back)"></div>
+  </section>
+
+  <aside id="sidePanel">
+    <div id="editorPane">
+      <div class="pane-head"><span data-i18n="editorHead">Program editor</span><span class="hint" data-i18n="editorHint">Ctrl+Enter run · Tab indent · ; comment · ~ continuation</span></div>
+      <textarea id="editor" spellcheck="false" data-i18n-placeholder="editorPh" placeholder="Write Logo code here, e.g.&#10;REPEAT 4 [FD 100 RT 90]&#10;&#10;or define a procedure:&#10;TO SQ :B&#10;  REPEAT 4 [FD :B RT 90]&#10;END&#10;SQ 100"></textarea>
+    </div>
+    <div id="consolePane">
+      <div class="pane-head"><span data-i18n="consoleHead">Command / output</span><span class="hint" data-i18n="consoleHint">Type a command + Enter · ↑↓ history</span></div>
+      <div id="console"></div>
+      <div id="cmdline"><span class="prompt">?</span><input id="cmdInput" autocomplete="off" spellcheck="false" data-i18n-placeholder="cmdPh" placeholder="Type a command, e.g. FD 100 or PR XCOR"></div>
+    </div>
+  </aside>
+</main>
+
+<div id="pauseBanner" class="hidden">
+  <span data-i18n="pauseMsg">⏸ Program paused (PAUSE)</span>
+  <button id="btnResume" data-i18n="resume">Resume (CO)</button>
+</div>
+
+<div id="helpModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head"><strong data-i18n="helpTitle">Command reference</strong><button class="close" data-close="helpModal">✕</button></div>
+    <div class="modal-body" id="helpBody"></div>
+  </div>
+</div>
+
+<div id="inputModal" class="modal hidden">
+  <div class="modal-box small">
+    <div class="modal-head"><strong id="inputTitle" data-i18n="inputTitle">Input</strong></div>
+    <div class="modal-body">
+      <p id="inputPrompt"></p>
+      <input id="inputField" autocomplete="off">
+      <div class="modal-actions"><button id="inputOk" class="primary" data-i18n="inputOk">OK</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="byeOverlay" class="hidden">
+  <div class="bye-box">
+    <div style="font-size:48px">🐢</div>
+    <h2 data-i18n="byeTitle">BYE · session ended</h2>
+    <p data-i18n="byeMsg">Thanks for using PC Logo Web.</p>
+    <button id="btnRestart" class="primary" data-i18n="restart">Restart</button>
+  </div>
+</div>
+
+<input type="file" id="filePicker" style="display:none">
+<input type="file" id="picPicker" accept="image/*" style="display:none">
+
+<script src="config.js"></script>
+<script src="logo-core.js"></script>
+<script src="examples.js"></script>
+<script src="logo-app.js"></script>
+</body>
+</html>
