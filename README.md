@@ -1,77 +1,98 @@
-# PC Logo 网页版 🐢
+# LOGO //e
 
-纯前端实现的 PC Logo（Logo 小海龟）编程语言环境：输入指令控制海龟在画布上作画。
-**零依赖、零构建** —— 直接用浏览器打开 `index.html` 即可运行（Chrome / Edge / Firefox / Safari）。
+A Logo interpreter in the browser, drawn by a turtle on a green-phosphor Apple //e.
 
-实现范围：百度百科「pc logo」词条（https://baike.baidu.com/item/pc%20logo/1683433）
-「基本语句」与「PC LOGO 4.0 常用命令一览表」中的**全部指令**（含简写），另加少量明确标注的扩展。
-逐条清单与语义约定见《任务计划说明书.md》，运行时点「❓ 帮助」可查看分组指令表。
+This is a Kiroween 2026 entry in the Resurrection category. Logo is the language children used on Apple II machines in school labs: `FORWARD`, `RIGHT`, `REPEAT`, `TO` / `END`. Those machines, and the monitors they lit, are long out of the classroom. This project puts that session back on one screen. It is an homage, not a product of Apple or LCSI.
 
-## 界面
+![The rose procedure drawn on the phosphor, with the 40-column menu under it](screenshot.png)
 
-- **画布**：800×600，原点居中，Y 向上，0° 朝上、顺时针为正；三层画布（背景/绘图/海龟）。
-- **程序编辑区**：写 `TO … END` 过程与语句，`Ctrl+Enter` 或「▶ 运行」执行，`Tab` 缩进。
-- **命令/输出区**：单行指令回车执行，`↑/↓` 翻历史；`PRINT/TYPE/SHOW` 输出于此。
-- **工具栏**：运行 / 停止 / 速度（瞬间·快·中·慢）/ 示例 / 清屏 / 初始化 / 导出图片 / 帮助。
-- **屏幕模式**：`SS` 图文混合、`FS` 全图形、`TS`/`ND` 全文字。
+Open `index.html` in a current Chrome, Edge, or Firefox. No build step and no server. The page does not scroll.
 
-## 快速上手
+## What you can do
 
-```logo
-REPEAT 4 [FD 100 RT 90]          ; 正方形
+The glass is one Apple mixed-mode picture: turtle graphics on top, 40 columns of bitmap text underneath. A short boot screen (`APPLE ][`) gives way to the workspace. Any key skips the boot.
 
-TO DBX :N :B                     ; 词条多边形例程
-  REPEAT :N [FD :B RT 360 / :N]
+Type a Logo line at the `?` prompt and press Enter. The turtle walks as it draws. These are the keys that are not Logo:
+
+| Key | Action |
+| --- | --- |
+| F1–F8 | Run a built-in example |
+| Tab / Shift+Tab | Move the inverse-video menu highlight |
+| Enter on an empty line | Run the highlighted example |
+| Click a menu name | Run that example |
+| F9 / F10 | Slower / faster |
+| Ctrl-G or Esc | Stop the turtle (`STOPPED!`) |
+| Up / Down | Command history |
+
+The eight examples are procedures, loaded at startup, so `PO "TREE` prints the definition and `TREE 30` draws one from wherever the turtle is standing. The menu recenters each picture so it sits in the 168-pixel graphics window.
+
+`?demo=rose` (or `square`, `star`, `spiral`, `flower`, `tree`, `snow`, `house`) opens with that picture already drawn.
+
+## The language
+
+Commands are case-insensitive. A semicolon starts a comment. `TO` changes the prompt to `>` until `END`, which is how Apple Logo collected a procedure.
+
+```
+TO SQUARE :SIZE
+  REPEAT 4 [ FD :SIZE RT 90 ]
 END
-DBX 6 70
-
-TO FACT :N                       ; 递归 + 返回值
-  IF :N < 2 [OP 1]
-  OP :N * FACT :N - 1
-END
-PR FACT 10                       ; → 3628800
-
-TELL [0 1 2]                     ; 多海龟
-ASK [1] [RT 120] ASK [2] [RT 240]
-EACH [REPEAT 3 [FD 110 RT 120]]
+SQUARE 80
 ```
 
-语法要点：`:变量` 取值；`"字` 引用字；`[ … ]` 表（可作命令组/数据）；`( … )` 变参调用或分组
-（如 `(PR [A S] [1 2])`、`(STAMPRECT 50 100 "TRUE)`）；中缀运算符 `+ - * / ^ < > = <= >= <> AND OR`；
-`;` 注释；`~` 续行。顶层语句产生的未用值会自动打印（如 `XCOR`）。
+Movement: `FD`/`FORWARD`, `BK`/`BACK`, `RT`/`RIGHT`, `LT`/`LEFT`, `HOME`, `SETXY`, `SETX`, `SETY`, `SETH`/`SETHEADING`, `SETPOS [x y]`. Heading 0 points up, and `RIGHT` turns clockwise.
 
-## 指令覆盖（分组速查）
+Pen and turtle: `PU`/`PENUP`, `PD`/`PENDOWN`, `PE`/`PENERASE`, `PPT`/`PENPAINT`, `PX`/`PENREVERSE`, `HT`, `ST`, `CS`/`CLEARSCREEN`, `CLEAN`, `SETPC` 0–7. On a green monitor the old hi-res colors were only brightnesses, so pen colors are eight phosphor levels.
 
-| 组 | 指令 |
-|---|---|
-| 海龟绘图 | DRAW CLEAN CS HOME FD BK RT LT PU PD PE ST HT SETPC SETBG SETW SETX SETY SETXY SETH XCOR YCOR GETXY HEADING FILL DOT STAMPOVAL STAMPRECT TT PP |
-| 屏幕状态 | SS FS TS ND CT WRAP WINDOW(WI) FENCE(FE) SETPATTERN BGPATTERN BG DOTCOLOR SF TF |
-| 控制流 | REPEAT(RP) WHILE IF…THEN…ELSE TEST IFT IFF FOR STOP TOPLEVEL OP PAUSE CO RUN GO WAIT BYE (DOS) EXIT FM |
-| 过程工作区 | TO…END DEFINE EDIT POTS PO POPS PO ALL ER ER ALL |
-| 变量数值 | MAKE TRUE FALSE PI PRECISION SUM PRODUCT QUOTIENT REMAINDER INT ROUND SQRT ABS RANDOM EXP LOG SIN COS LSH AND OR |
-| 字表处理 | FIRST LAST BF BL EMPTY? COUNT ITEM WORD SE FPUT LPUT LIST ASCII CHAR NUMBER? WORD? LIST? KEY? READ RC RL RQ |
-| 输出打印 | PR TYPE SHOW SETCURSOR PS SETPRINTER PF |
-| 文件管理 | SAVE LOAD SAVEPIC LOADPIC DIR DISK SETDISK DELETE RENAME |
-| 多海龟 | TELL ASK EACH |
-| 扩展 | IFELSE PX LABEL DIFFERENCE NOT EQUALP NOTEQUALP LESSP GREATERP THING LOCAL ARCTAN POS TOWARDS |
+Control and words: `REPEAT n [ ... ]`, `IF cond [ ... ]`, `IFELSE cond [ ... ] [ ... ]`, `MAKE "X value`, `:X`, `THING "X`, `PR`/`PRINT`, `STOP`, `OP`/`OUTPUT`, `WAIT` (sixtieths of a second), `REPCOUNT`.
 
-词条语义要点：`WAIT 1` = 0.01 秒；`RANDOM n` 取 1..n；`LSH 160 3` = 20（a÷2^b）；SIN/COS 角度制；
-颜色 0–15 经典色（SETPC 9 淡蓝、SETBG 15 白）；`STAMPRECT/STAMPOVAL` 以海龟为中心，第三参 `"TRUE` 填充。
+Reporters: `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, `SIN`, `COS`, `SQRT`, `ABS`, `INT`, `ROUND`, `RANDOM`, `REMAINDER`, `POWER`, `XCOR`, `YCOR`, `HEADING`, `AND`, `OR`, `NOT`. Infix `+ - * / = < > <= >= <>` works. `SIN` and `COS` take degrees.
 
-## 网页适配说明
+Boundaries: `WINDOW` (the default, so a line can leave the glass), `WRAP`, `FENCE`.
 
-- **文件**：SAVE/LOAD/DIR/DELETE/RENAME 等使用虚拟磁盘（localStorage，盘符默认 C）；
-  SAVE 同时下载 `.lgo`，LOAD 虚拟盘无此文件时弹本地选择；SAVEPIC 存 PNG（词条为 PCX，网页统一 PNG）并下载。
-- **输入**：READ/RC/RL/RQ 弹输入框；KEY? 查询输入缓冲。
-- **暂停/退出**：PAUSE 显示「继续」横幅（CO 或按钮恢复）；BYE 显示结束遮罩可重开。
-- **打印/DOS**：PS 调浏览器打印（打印样式只输出画布）；SETPRINTER/(DOS)/EXIT 为信息提示。
-- **词条存疑项**：`RESULT:` 为概念说明不实现；`FM` 词条未给用法，实现为保留提示指令。
+Other: `HELP`, `PO "NAME`, `POPS`, `ERASE "NAME`, `ERALL`.
 
-## 开发与测试
+Unknown names fail in the old voice: `I DON'T KNOW HOW TO ZORCH`.
 
-```bash
-node test-core.js        # 71 项核心单元测试（语言核心与渲染分离，mock 后端）
-```
+## How it is built
 
-文件结构：`logo-core.js` 语言核心（词法/语法/异步求值/海龟状态机/内置指令表）；
-`logo-app.js` Canvas 后端 + UI + 虚拟文件；`examples.js` 内置示例；`style.css` 样式。
+Plain scripts, no framework.
+
+- `js/logo.js` tokenizes, parses, and runs Logo. Drawing commands yield once per pixel so the screen can refresh between steps. The same file runs under Node.
+- `js/font.js` is an original 8×8 glyph set. Forty columns at 8 pixels is the text row. It is not the Apple character ROM.
+- `js/display.js` composites a 320×240 frame: the drawing buffer, a turtle triangle that is not baked into the paper, then nine text rows.
+- `js/examples.js` holds the eight procedures.
+- `js/app.js` is the keyboard, the menu, the boot screen, and the frame pump.
+- `css/crt.css` is the beige chassis, the inset tube, scanlines, vignette, and glass highlight.
+- `test/logo.test.js` drives the machine with no browser. `node test/logo.test.js`.
+
+The graphics buffer is 320×168, one Logo unit per pixel, origin in the middle. Examples are measured and recentered before they run, because a Koch flake started at the origin walks off the bottom of a window this short.
+
+## How Kiro was used
+
+Kiro wrote this project in one working session. The Resurrection brief was treated as a specific machine, not a green theme on a modern IDE: Apple Logo, 40-column text, inverse-video selection, and a single screen with nowhere to scroll.
+
+Kiro split the work so the language could be proven before the costume went on. The interpreter has no DOM. A Node test file checks a closed square, pen-up, operator precedence (`SUM 2 3 * 4` is 20), procedure output, recursion that `STOP`s, `REPCOUNT`, and the classic `I DON'T KNOW HOW TO` error. The first run failed in two places Kiro then fixed: `STOP` was parsed as an ordinary command and the executor did not know it, and a bad line threw inside `parse` before the test harness could catch it.
+
+The examples were not trusted from the source text. Kiro added a small PNG writer (`test/png.js`, zlib, no libraries) and rendered every procedure, plus a glyph sheet, to `shots/`. The pictures changed the code:
+
+- The first spiral used `FD REPCOUNT * 0.18` and occupied about 15 pixels. It became `FD REPCOUNT RT 91`.
+- The house door was stroked outside the walls. Kiro retraced the relative moves and rendered it again until the door sat in the front wall and the roof met the eaves.
+- The snowflake, tree, star, and rose were resized until each bounding box fit the 168-pixel window with the turtle still able to turn at the edge.
+- The Q glyph was a closed O. The tail was redrawn and the sheet was checked again.
+
+The text screen was composited the same way, 40 cells across, and read back as an image before it was put in the browser: status bar in inverse, five lines of log, a block cursor, and two menu rows with one slot inverted.
+
+Kiro then opened the page in headless Chrome and looked at the photograph. The first chassis was a widescreen slab. The 4:3 picture sat in the middle of the tube with black wings, and the 40-column line ran into the curved glass so `READY` and the left edge of the status bar were clipped. The monitor was locked to a face about 1.22 times as wide as it is tall, and the canvas was padded inside `#tube` so the bezel radius could not eat a character. A second photograph confirmed the rose, the inverse menu cell on `8 ROSE`, and the boot legend `APPLE ][`. An earlier boot title used `APPLE //e` in inverse; the slashes broke up into noise at this cell size, and the bracket form is what an Apple II actually printed.
+
+The speed table (pixels per frame, F9 and F10) came out of the same measurements. A square is a few hundred pixels and should still be visible. The rose is about 3,100 pixels and should not take a minute. Default speed 4 is the compromise, and the silk-screened legend under the chassis says so, because a 40-column window cannot hold a manual.
+
+Kiro did the language, the tests, and the tube in one session, then wrote `.kiro/` so the next session inherits the same constraints instead of rediscovering them.
+
+- `.kiro/specs/logo-iie/` is the feature spec: EARS requirements, the design as built, and the task list marked done.
+- `.kiro/steering/` loads `product`, `tech`, and `structure` every turn. `logo-language` and `crt` load only when those files are in play.
+- `.kiro/hooks/logo-tests.json` runs `node test/logo.test.js` after a save of the machine, the examples, the frame, or the tests.
+- `.kiro/agents/logo-keeper.md` is the agent that reads that steering and the spec.
+- `.kiro/skills/logo-change/SKILL.md` is the checklist for a language or picture change.
+- `.kiro/workflows/add-logo-example.workflow.json` sends one new example through logo-keeper.
+
+The pictures remain the acceptance test. If a PNG of the tube shows a clipped column or a door in the wrong place, that is the bug.

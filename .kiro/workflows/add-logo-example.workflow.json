@@ -1,0 +1,15 @@
+{
+  "name": "add-logo-example",
+  "description": "Add one Logo example that fits the phosphor window and passes the Node tests.",
+  "inputs": {
+    "name": "prompt"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "implement",
+      "agent": "logo-keeper",
+      "prompt": "Add a Logo example named {{name}} to js/examples.js. Define the procedure with relative moves only. Give it a demo run that fits the 320 by 168 graphics window after centering. Keep the menu to eight slots unless the spec is updated. Run node test/logo.test.js. If the bounds fail, shrink the drawing. Do not finish while the test fails."
+    }
+  ]
+}

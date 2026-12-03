@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Logo tests",
+      "description": "Re-run the Node Logo suite after the machine, examples, frame, or tests change.",
+      "trigger": "PostFileSave",
+      "matcher": "(logo|examples|display|font)\\.js$|logo\\.test\\.js$",
+      "enabled": true,
+      "timeout": 60,
+      "action": {
+        "type": "command",
+        "command": "node test/logo.test.js"
+      }
+    }
+  ]
+}
